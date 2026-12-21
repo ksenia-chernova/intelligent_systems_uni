@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<knowledge_base>
+    <!-- Факты: категории письменных принадлежностей -->
+    <facts>
+        <fact id="f1" name="шариковая ручка" category="ручка" price="low"/>
+        <fact id="f2" name="гелевая ручка" category="ручка" price="medium"/>
+        <fact id="f3" name="перьевая ручка" category="ручка" price="high"/>
+        <fact id="f4" name="механический карандаш" category="карандаш" price="medium"/>
+        <fact id="f5" name="графитный карандаш" category="карандаш" price="low"/>
+        <fact id="f6" name="маркер для доски" category="маркер" price="low"/>
+        <fact id="f7" name="маркер для ткани" category="маркер" price="medium"/>
+        <fact id="f8" name="маркер для стекла" category="маркер" price="medium"/>
+        <fact id="f9" name="фломастер" category="маркер" price="low"/>
+        <fact id="f10" name="линер для скетчинга" category="ручка" price="medium"/>
+        <fact id="f11" name="каллиграфическое перо" category="ручка" price="high"/>
+        <fact id="f12" name="капиллярная ручка" category="ручка" price="low"/>
+    </facts>
+
+    <!-- Продукции (правила): (i); Q; P; A->B -->
+    <productions>
+        <production id="p1">
+            <name>РЕКОМЕНДАЦИЯ_КАЛЛИГРАФИЯ</name>
+            <sphere>каллиграфия</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="каллиграфия"/>
+                    <param name="surface" value="бумага"/>
+                </and>
+            </condition>
+            <core>
+                <if>пользователь выбирает каллиграфию на бумаге</if>
+                <then>рекомендовать каллиграфическое перо</then>
+            </core>
+            <recommendation>Каллиграфическое перо с держателем — идеальный инструмент для каллиграфии на бумаге. Позволяет создавать тонкие и толстые линии в зависимости от нажима.</recommendation>
+        </production>
+
+        <production id="p2">
+            <name>РЕКОМЕНДАЦИЯ_РИСОВАНИЕ_КАРАНДАШ</name>
+            <sphere>рисование</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="рисование"/>
+                    <param name="surface" value="бумага"/>
+                    <param name="user" value="художник"/>
+                </and>
+            </condition>
+            <core>
+                <if>художник рисует на бумаге</if>
+                <then>рекомендовать набор графитных карандашей</then>
+            </core>
+            <recommendation>Набор графитных карандашей (от 2H до 8B) — профессиональный выбор для художника. Разная твёрдость грифеля позволяет создавать разнообразные оттенки и текстуры.</recommendation>
+        </production>
+
+        <production id="p3">
+            <name>РЕКОМЕНДАЦИЯ_ПОДПИСЬ_ПРЕМИУМ</name>
+            <sphere>подпись документов</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="подпись"/>
+                    <param name="surface" value="бумага"/>
+                    <param name="budget" value="высокий"/>
+                </and>
+            </condition>
+            <core>
+                <if>нужна подпись на бумаге и бюджет высокий</if>
+                <then>рекомендовать перьевую ручку премиум-класса</then>
+            </core>
+            <recommendation>Перьевая ручка премиум-класса с золотым пером — статусный инструмент для подписи важных документов. Обеспечивает плавное и элегантное написание.</recommendation>
+        </production>
+
+        <production id="p4">
+            <name>РЕКОМЕНДАЦИЯ_ЗАМЕТКИ_СТУДЕНТ</name>
+            <sphere>конспектирование</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="заметки"/>
+                    <param name="surface" value="бумага"/>
+                    <param name="user" value="студент"/>
+                </and>
+            </condition>
+            <core>
+                <if>студент делает заметки на бумаге</if>
+                <then>рекомендовать гелевую ручку 0.7мм</then>
+            </core>
+            <recommendation>Гелевая ручка 0.7мм синяя — оптимальный выбор для студента. Мягкое письмо, яркие линии, доступная цена. Идеальна для длительного конспектирования.</recommendation>
+        </production>
+
+        <production id="p5">
+            <name>РЕКОМЕНДАЦИЯ_БЕЛАЯ_ДОСКА</name>
+            <sphere>презентации</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="письмо"/>
+                    <param name="surface" value="белая доска"/>
+                </and>
+            </condition>
+            <core>
+                <if>нужно писать на белой доске</if>
+                <then>рекомендовать маркер для белой доски</then>
+            </core>
+            <recommendation>Маркер для белой доски (whiteboard marker) — специально разработан для написания и лёгкого стирания на маркерных досках. Доступен в нескольких цветах.</recommendation>
+        </production>
+
+        <production id="p6">
+            <name>РЕКОМЕНДАЦИЯ_ТКАНЬ</name>
+            <sphere>декорирование</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="рисование"/>
+                    <param name="surface" value="ткань"/>
+                </and>
+            </condition>
+            <core>
+                <if>нужно рисовать на ткани</if>
+                <then>рекомендовать маркер для ткани</then>
+            </core>
+            <recommendation>Маркер для ткани — специальные чернила, которые не растекаются и устойчивы к стирке после термофиксации. Отлично подходит для росписи одежды и текстиля.</recommendation>
+        </production>
+
+        <production id="p7">
+            <name>РЕКОМЕНДАЦИЯ_СТЕКЛО</name>
+            <sphere>декорирование</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="письмо"/>
+                    <param name="surface" value="стекло"/>
+                </and>
+            </condition>
+            <core>
+                <if>нужно писать на стекле</if>
+                <then>рекомендовать маркер для стекла и керамики</then>
+            </core>
+            <recommendation>Маркер для стекла и керамики — создаёт стойкие, яркие линии на гладких поверхностях. Чернила высыхают быстро и не стираются без специальных средств.</recommendation>
+        </production>
+
+        <production id="p8">
+            <name>РЕКОМЕНДАЦИЯ_ДЕТИ</name>
+            <sphere>детское творчество</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="рисование"/>
+                    <param name="user" value="ребенок"/>
+                </and>
+            </condition>
+            <core>
+                <if>ребёнок рисует</if>
+                <then>рекомендовать набор фломастеров</then>
+            </core>
+            <recommendation>Набор толстых фломастеров — безопасный и яркий инструмент для детского творчества. Толстый корпус удобен для маленькой руки, чернила легко смываются.</recommendation>
+        </production>
+
+        <production id="p9">
+            <name>РЕКОМЕНДАЦИЯ_СКЕТЧИНГ</name>
+            <sphere>скетчинг</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="рисование"/>
+                    <param name="surface" value="бумага"/>
+                    <param name="user" value="художник"/>
+                    <param name="budget" value="средний"/>
+                </and>
+            </condition>
+            <core>
+                <if>художник делает скетчи на бумаге со средним бюджетом</if>
+                <then>рекомендовать набор линеров</then>
+            </core>
+            <recommendation>Набор линеров для скетчинга (разная толщина от 0.05 до 0.8мм) — профессиональный инструмент для точных контурных рисунков и иллюстраций. Водостойкие чернила.</recommendation>
+        </production>
+
+        <production id="p10">
+            <name>РЕКОМЕНДАЦИЯ_ЭКОНОМ_ПИСЬМО</name>
+            <sphere>повседневное письмо</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="письмо"/>
+                    <param name="surface" value="бумага"/>
+                    <param name="budget" value="низкий"/>
+                </and>
+            </condition>
+            <core>
+                <if>нужно писать на бумаге с низким бюджетом</if>
+                <then>рекомендовать шариковую ручку эконом-класса</then>
+            </core>
+            <recommendation>Шариковая ручка эконом-класса — надёжный и доступный инструмент для повседневного письма. Долгий ресурс стержня, простое обслуживание.</recommendation>
+        </production>
+
+        <production id="p11">
+            <name>РЕКОМЕНДАЦИЯ_ПРОФЕССИОНАЛ</name>
+            <sphere>деловое письмо</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="письмо"/>
+                    <param name="surface" value="бумага"/>
+                    <param name="user" value="профессионал"/>
+                    <param name="budget" value="высокий"/>
+                </and>
+            </condition>
+            <core>
+                <if>профессионал пишет на бумаге с высоким бюджетом</if>
+                <then>рекомендовать перьевую ручку с золотым пером</then>
+            </core>
+            <recommendation>Перьевая ручка с золотым пером — символ профессионализма и вкуса. Идеальна для деловой переписки, подписания контрактов и ежедневного использования в офисе.</recommendation>
+        </production>
+
+        <production id="p12">
+            <name>РЕКОМЕНДАЦИЯ_МЕХАНИЧЕСКИЙ_КАРАНДАШ</name>
+            <sphere>техническое черчение</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="рисование"/>
+                    <param name="surface" value="бумага"/>
+                    <param name="user" value="студент"/>
+                </and>
+            </condition>
+            <core>
+                <if>студент рисует/чертит на бумаге</if>
+                <then>рекомендовать механический карандаш 0.5мм</then>
+            </core>
+            <recommendation>Механический карандаш 0.5мм — точный инструмент для чертежей, схем и технических рисунков. Не требует заточки, всегда одинаковая толщина линии.</recommendation>
+        </production>
+
+        <production id="p13">
+            <name>РЕКОМЕНДАЦИЯ_КАПИЛЛЯРНАЯ</name>
+            <sphere>акварельный скетчинг</sphere>
+            <condition>
+                <and>
+                    <param name="purpose" value="рисование"/>
+                    <param name="surface" value="бумага"/>
+                    <param name="budget" value="низкий"/>
+                </and>
+            </condition>
+            <core>
+                <if>нужно рисовать на бумаге с низким бюджетом</if>
+                <then>рекомендовать капиллярную ручку</then>
+            </core>
+            <recommendation>Капиллярная ручка (рапидограф) — тонкие и чёткие линии, идеальна для контурных рисунков и комиксов. Доступная цена при хорошем качестве.</recommendation>
+        </production>
+    </productions>
+</knowledge_base>
